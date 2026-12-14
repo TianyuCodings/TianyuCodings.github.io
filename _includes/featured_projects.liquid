@@ -1,0 +1,29 @@
+<div class="featured-projects">
+  {% for p in site.data.featured_projects %}
+    <div class="fp-card">
+      <a class="fp-thumb" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ p.image | prepend: '/assets/img/' | relative_url }}" alt="{{ p.name }} preview" loading="lazy">
+      </a>
+      <div class="fp-body">
+        <div class="fp-head">
+          <a class="fp-name" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ p.name }}</a>
+          {% if p.repo %}
+            <a class="fp-stars" href="https://github.com/{{ p.repo }}" target="_blank" rel="noopener noreferrer">
+              <img src="https://img.shields.io/github/stars/{{ p.repo }}?style=social" alt="GitHub stars for {{ p.name }}">
+            </a>
+          {% endif %}
+        </div>
+        <div class="fp-tagline">{{ p.tagline }}</div>
+        <div class="fp-role">{{ p.role }}</div>
+        <p class="fp-desc">{{ p.description }}</p>
+        {% if p.links %}
+          <div class="fp-links">
+            {% for l in p.links %}
+              <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>

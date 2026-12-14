@@ -1,0 +1,50 @@
+# Featured open-source projects shown on the homepage and the /projects/ page.
+# Only list public work here (see the privacy rules for under-review papers).
+- name: NanoJev
+  tagline: A nano parallel decision model
+  role: Creator & Lead Developer
+  url: https://github.com/TianyuCodings/NanoJev
+  repo: TianyuCodings/NanoJev
+  image: projects/nanojev.jpg
+  description: >-
+    A 0.6B System-1 decision model that returns full probability distributions in a single
+    forward pass, with zero output-token decoding. One checkpoint plays ViZDoom, Maze and Snake,
+    solving <b>128/128</b> held-out ViZDoom Basic episodes vs. 56/128 for Jev.
+  links:
+    - name: GitHub
+      url: https://github.com/TianyuCodings/NanoJev
+    - name: Model
+      url: https://huggingface.co/C-Tianyu/NanoJev
+    - name: Dataset
+      url: https://huggingface.co/datasets/C-Tianyu/NanoJev-Data
+
+- name: JevHarness
+  tagline: LLM-authored decision harnesses
+  role: Creator & Lead Developer
+  url: https://github.com/TianyuCodings/JevHarness
+  repo: TianyuCodings/JevHarness
+  image: projects/jevharness.jpg
+  description: >-
+    A frontier LLM writes a task-specific harness that a fast System-1 model executes, then improves
+    it from rewards and execution traces. Five reflection rounds raised Pokémon win rate from
+    <b>25% to 75%</b>. Ships as a Claude Code and Codex plugin.
+  links:
+    - name: GitHub
+      url: https://github.com/TianyuCodings/JevHarness
+    - name: Demo
+      url: https://jev-harness.tianyuchen99.chatgpt.site/
+
+- name: Personal Agents' Last Exam
+  tagline: Open-source benchmark for personal AI agents
+  role: Task Lead & Environment Lead
+  url: https://personalagenteval.com/PALE
+  image: projects/pale.jpg
+  description: >-
+    Long-horizon, real-world tasks with verifiable outcomes across apps, people and evolving context.
+    I lead task, rubric and environment design, including the <b>Harbor</b> task format for
+    super-long-horizon tasks with dependent events.
+  links:
+    - name: Website
+      url: https://personalagenteval.com/PALE
+    - name: GitHub
+      url: https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam

@@ -12,6 +12,23 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc">{{ page.subtitle }}</p>
+    {% if page.hero_social %}
+      <div class="hero-social">
+        {% if page.resume_pdf %}
+          <a class="resume-btn" href="{{ page.resume_pdf | relative_url }}" target="_blank" rel="noopener noreferrer"
+            ><i class="fa-solid fa-file-pdf"></i> Resume</a
+          >
+        {% endif %}
+        {% include social.liquid %}
+      </div>
+    {% endif %}
+    {% if page.highlights %}
+      <div class="highlights">
+        {% for h in page.highlights %}
+          <span class="highlight-chip"><i class="{{ h.icon }}"></i>{{ h.text }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
   </header>
 
   <article>
@@ -39,6 +56,14 @@ layout: default
     {% endif %}
 
     <div class="clearfix">{{ content }}</div>
+
+    <!-- Featured projects -->
+    {% if page.featured_projects and site.data.featured_projects %}
+      <h2>
+        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">featured projects</a>
+      </h2>
+      {% include featured_projects.liquid %}
+    {% endif %}
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}

@@ -1,0 +1,180 @@
+/*******************************************************************************
+ * Site-specific styles: homepage hero, highlight chips, featured project cards
+ ******************************************************************************/
+
+// ---- Hero: links row and highlight chips under the subtitle ----
+.post-header .desc a {
+  color: var(--global-theme-color);
+}
+
+.hero-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.6rem 0 0.2rem;
+  font-size: 1.35rem;
+
+  a {
+    color: var(--global-text-color);
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  .resume-btn {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    color: var(--global-theme-color);
+    &:hover {
+      background: var(--global-theme-color);
+      color: var(--global-hover-text-color);
+      text-decoration: none;
+    }
+  }
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.7rem 0 0.4rem;
+
+  .highlight-chip {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--global-theme-color) 9%, transparent);
+    color: var(--global-text-color);
+
+    i {
+      color: var(--global-theme-color);
+      margin-right: 0.25rem;
+    }
+  }
+}
+
+// Caption under the profile photo
+.profile .more-info {
+  font-family: inherit;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+  text-align: center;
+}
+
+// Research interests list on the homepage: a little more air between items
+.research-interests li {
+  margin-bottom: 0.25rem;
+}
+
+// ---- Featured project cards ----
+.featured-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.1rem;
+  margin: 0.8rem 0 1.6rem;
+}
+
+.fp-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.fp-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+
+.fp-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.8rem 0.95rem 0.9rem;
+}
+
+.fp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  .fp-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .fp-stars img {
+    height: 20px;
+  }
+}
+
+.fp-tagline {
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+}
+
+.fp-role {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  margin-top: 0.35rem;
+}
+
+.fp-desc {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 0.45rem 0 0.6rem;
+  flex: 1;
+}
+
+.fp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  a {
+    font-size: 0.78rem;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--global-theme-color);
+    border-radius: 999px;
+    color: var(--global-theme-color);
+    &:hover {
+      background: var(--global-theme-color);
+      color: var(--global-hover-text-color);
+      text-decoration: none;
+    }
+  }
+}
