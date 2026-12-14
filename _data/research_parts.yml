@@ -1,0 +1,61 @@
+# The four parts of a better agent. Used by the homepage research cards and by the
+# part tag on each featured paper (bib field `part`, 1-4, follows this order).
+- name: Data & Verifier
+  tagline: Tasks, and a score you can trust
+  works:
+    - name: PALE
+      url: https://personalagenteval.com/PALE
+      venue: Task & environment lead
+      proof: Long-horizon tasks for personal agents, with verifiable outcomes.
+    - name: EdiVal-Agent
+      url: https://arxiv.org/abs/2509.13399
+      venue: ICLR 2026
+      proof: Automated multi-turn editing evaluation across <b>9</b> instruction types and <b>16</b> models.
+
+- name: RL Algorithm
+  tagline: How to train on that score
+  works:
+    - name: REAL
+      url: https://arxiv.org/abs/2603.17145
+      venue: ICML 2026
+      proof: Regression-aware RL for LLM judges. <b>+8.40 Pearson</b> over SFT on Qwen3-32B.
+    - name: Learning to Route
+      venue: with Google DeepMind
+      proof: An RL-trained retriever that takes several hops directly in visual space.
+    - name: Data-efficient GRPO
+      url: https://arxiv.org/abs/2506.05316
+      venue: NeurIPS 2025
+      proof: <b>23–62%</b> less fine-tuning time at the same performance.
+  also: >-
+    Also <a href="https://arxiv.org/abs/2405.19690">DTQL</a> (offline RL, NeurIPS 2024) and
+    <a href="https://arxiv.org/abs/2606.01985">MT-EditFlow</a> (multi-turn RL).
+
+- name: Trajectory Analysis
+  tagline: How the agent gets there
+  works:
+    - name: Knowing When to Stop
+      url: https://arxiv.org/abs/2610.31895
+      venue: arXiv preprint
+      proof: When the environment blocks a solvable task, do coding agents act on what their own tool feedback shows?
+      facts:
+        - k: 98.6%
+          v: of blocked runs collect the evidence
+        - k: 1 in 3
+          v: still run until the budget is gone
+        - k: 34.0% → 6.7%
+          v: budget exhaustion with one escalation tool, no retraining
+      note: >-
+        <a href="https://github.com/TianyuCodings/ImpasseBench">ImpasseBench</a>: 102 solvable tasks,
+        12 injected blockers, 8 models, 19,371 runs.
+
+- name: Harness
+  tagline: The code around the model
+  works:
+    - name: Adaptive-GEPA
+      url: https://arxiv.org/abs/2609.38762
+      venue: arXiv preprint
+      proof: Learns a router and specialist programs from feedback. <b>70.6</b> against 62.5 for one shared program, with no weight updates.
+    - name: JevHarness
+      url: https://github.com/TianyuCodings/JevHarness
+      venue: Open source
+      proof: An LLM writes and improves the harness. Pokémon win rate <b>25% → 75%</b> in five rounds.

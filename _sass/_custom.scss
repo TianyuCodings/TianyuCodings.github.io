@@ -1,18 +1,70 @@
 /*******************************************************************************
- * Site-specific styles: homepage hero, highlight chips, featured project cards
+ * Site-specific styles: homepage hero, numbers, research parts, featured project cards
  ******************************************************************************/
 
-// ---- Hero: links row and highlight chips under the subtitle ----
-.post-header .desc a {
-  color: var(--global-theme-color);
+// ---- Hero: name, pitch, identity line, availability, links, photo ----
+.home .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 2.2rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+
+  .post-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-pitch {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 500;
+    color: var(--global-text-color);
+    margin: 0 0 0.7rem;
+    text-wrap: balance;
+  }
+
+  .desc {
+    font-size: 1rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.5rem;
+
+    a {
+      color: var(--global-theme-color);
+    }
+
+    .nw {
+      white-space: nowrap;
+    }
+
+    .sep {
+      margin: 0 0.3rem;
+    }
+  }
+
+  .hero-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin: 0.1rem 0 0.2rem;
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #1f9d55;
+      box-shadow: 0 0 0 3px color-mix(in srgb, #1f9d55 22%, transparent);
+    }
+  }
 }
 
 .hero-social {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
-  margin: 0.6rem 0 0.2rem;
+  gap: 0.95rem;
+  margin: 0.8rem 0 0;
   font-size: 1.35rem;
 
   a {
@@ -23,53 +75,435 @@
   }
 
   .resume-btn {
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.2rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.32rem 0.95rem;
     border: 1px solid var(--global-theme-color);
     border-radius: 999px;
-    color: var(--global-theme-color);
+    background: var(--global-theme-color);
+    color: var(--global-hover-text-color);
     &:hover {
-      background: var(--global-theme-color);
-      color: var(--global-hover-text-color);
+      background: transparent;
+      color: var(--global-theme-color);
       text-decoration: none;
     }
   }
 }
 
-.highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0.7rem 0 0.4rem;
+.hero-photo {
+  figure {
+    margin: 0;
+  }
 
-  .highlight-chip {
+  img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 68% 40%;
+    border-radius: 12px !important;
+  }
+
+  .more-info {
+    font-style: italic;
     font-size: 0.8rem;
-    line-height: 1.2;
-    padding: 0.3rem 0.65rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--global-theme-color) 9%, transparent);
+    color: var(--global-text-color-light);
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+}
+
+// ---- Numbers under the hero ----
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  margin: 0 0 1.8rem;
+
+  .stat {
+    padding: 0.95rem 1.1rem;
+    border-left: 1px solid var(--global-divider-color);
+
+    &:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
     color: var(--global-text-color);
+    font-variant-numeric: tabular-nums;
 
     i {
+      font-size: 1.7rem;
       color: var(--global-theme-color);
-      margin-right: 0.25rem;
+    }
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--global-text-color-light);
+    margin-top: 0.3rem;
+  }
+}
+
+// ---- Research: four parts of a better agent ----
+.home .section-lead {
+  color: var(--global-text-color-light);
+  margin: -0.2rem 0 0.8rem;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+// The four part hues, shared by the research cards and the featured papers.
+// Same hues as the research talk: data, RL algorithm, trajectory, harness.
+.part-1 {
+  --pc: #0a8a78;
+}
+.part-2 {
+  --pc: #3157e0;
+}
+.part-3 {
+  --pc: #a63ba8;
+}
+.part-4 {
+  --pc: #d06a10;
+}
+
+.part-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--pc, var(--global-theme-color));
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--global-divider-color);
+  border-top: 3px solid var(--pc, var(--global-theme-color));
+  border-radius: 8px;
+  padding: 0.85rem 0.9rem 0.6rem;
+  background: var(--global-card-bg-color);
+
+  .pillar-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pillar-name {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .pillar-tag {
+    font-size: 0.84rem;
+    color: var(--global-text-color-light);
+    margin: 0.35rem 0 0.7rem;
+  }
+
+  .pillar-works {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    > li {
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+
+  .work-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
+  a.work-name {
+    color: var(--global-theme-color);
+  }
+
+  .work-venue {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    margin-top: 0.05rem;
+  }
+
+  .work-proof {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    margin-top: 0.25rem;
+  }
+
+  // Key numbers of one paper: the number leads, the label follows
+  .work-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+
+    li {
+      font-size: 0.82rem;
+      line-height: 1.35;
+      padding: 0.3rem 0 0.3rem 0.6rem;
+      border-left: 2px solid var(--pc, var(--global-theme-color));
+      margin-bottom: 0.35rem;
+    }
+
+    b {
+      display: block;
+      font-size: 1.02rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .work-note {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--global-text-color-light);
+    margin-top: 0.45rem;
+  }
+
+  .pillar-also {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--global-text-color-light);
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 0.5rem;
+    margin-top: auto;
+  }
+}
+
+// ---- Featured papers: large figure, part tag, headline result ----
+.pub-features {
+  margin: 0.8rem 0 0.9rem;
+
+  ol.bibliography {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    > li {
+      margin: 0 0 0.9rem;
     }
   }
 }
 
-// Caption under the profile photo
-.profile .more-info {
-  font-family: inherit;
-  font-style: italic;
-  font-size: 0.85rem;
-  color: var(--global-text-color-light);
-  text-align: center;
+.pub-feature {
+  scroll-margin-top: 5rem; // clear the fixed navigation bar when jumped to
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: center;
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--pc, var(--global-theme-color));
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem 0.9rem 0.9rem;
+  background: var(--global-card-bg-color);
+
+  .pf-figure {
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .pf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.8rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .pf-part {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    .part-num {
+      width: 1.25rem;
+      height: 1.25rem;
+      font-size: 0.7rem;
+    }
+  }
+
+  .pf-venue {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+
+    &.published {
+      background: var(--global-theme-color);
+      color: var(--global-hover-text-color);
+    }
+
+    &.pending {
+      border: 1px solid var(--global-divider-color);
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .pf-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.45rem 0 0.4rem;
+
+    a {
+      color: var(--global-text-color);
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .pf-result {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .pf-note {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--global-text-color-light);
+    margin-top: 0.25rem;
+  }
+
+  .pf-authors {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.5rem;
+
+    b {
+      color: var(--global-text-color);
+      font-weight: 600;
+    }
+  }
+
+  .pf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+
+    &:empty {
+      display: none;
+    }
+
+    a {
+      font-size: 0.78rem;
+      padding: 0.15rem 0.7rem;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 999px;
+      color: var(--global-theme-color);
+      &:hover {
+        background: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+        text-decoration: none;
+      }
+    }
+  }
 }
 
-// Research interests list on the homepage: a little more air between items
-.research-interests li {
-  margin-bottom: 0.25rem;
+.home .earlier-work {
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 1.6rem;
+}
+
+.home .more-link {
+  font-size: 0.9rem;
+  margin: -0.4rem 0 1.4rem;
+}
+
+.home .background {
+  font-size: 0.95rem;
+}
+
+.home article > h2 {
+  margin-top: 1.9rem;
+}
+
+@media (max-width: 860px) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+
+    .hero-pitch {
+      font-size: 1.28rem;
+    }
+  }
+
+  .hero-photo {
+    max-width: 180px;
+  }
+
+  .stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .stat {
+      padding: 0.8rem 0.9rem;
+
+      &:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      &:nth-child(n + 3) {
+        border-top: 1px solid var(--global-divider-color);
+      }
+    }
+  }
+
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
 }
 
 // ---- Featured project cards ----

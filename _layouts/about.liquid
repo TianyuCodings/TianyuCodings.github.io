@@ -1,68 +1,132 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+<div class="post home">
+  <!-- Hero: who, what, and how to reach me -->
+  <header class="post-header hero">
+    <div class="hero-text">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      {% if page.pitch %}
+        <p class="hero-pitch">{{ page.pitch }}</p>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-    {% if page.hero_social %}
-      <div class="hero-social">
-        {% if page.resume_pdf %}
-          <a class="resume-btn" href="{{ page.resume_pdf | relative_url }}" target="_blank" rel="noopener noreferrer"
-            ><i class="fa-solid fa-file-pdf"></i> Resume</a
-          >
-        {% endif %}
-        {% include social.liquid %}
-      </div>
-    {% endif %}
-    {% if page.highlights %}
-      <div class="highlights">
-        {% for h in page.highlights %}
-          <span class="highlight-chip"><i class="{{ h.icon }}"></i>{{ h.text }}</span>
-        {% endfor %}
-      </div>
-    {% endif %}
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+      <p class="desc">{{ page.subtitle }}</p>
+      {% if page.availability %}
+        <p class="hero-availability"><span class="dot"></span>{{ page.availability }}</p>
+      {% endif %}
+      {% if page.hero_social %}
+        <div class="hero-social">
+          {% if page.resume_pdf %}
+            <a class="resume-btn" href="{{ page.resume_pdf | relative_url }}" target="_blank" rel="noopener noreferrer"
+              ><i class="fa-solid fa-file-pdf"></i> Resume</a
+            >
           {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
+          {% include social.liquid %}
+        </div>
+      {% endif %}
+    </div>
+    {% if page.profile and page.profile.image %}
+      <div class="hero-photo">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% assign profile_alt = page.profile.alt | default: site.first_name %}
+        {% include figure.liquid loading="eager" path=profile_image_path class="img-fluid z-depth-1 rounded" sizes="240px" alt=profile_alt cache_bust=true %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
       </div>
     {% endif %}
+  </header>
 
-    <div class="clearfix">{{ content }}</div>
+  <!-- Numbers -->
+  {% if page.stats %}
+    <div class="stat-strip">
+      {% for s in page.stats %}
+        <div class="stat">
+          <div class="stat-value">
+            {% if s.icon %}<i class="{{ s.icon }}"></i>{% else %}{{ s.value }}{% endif %}
+          </div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <article>
+    <!-- Research: four parts -->
+    {% if page.research_parts and site.data.research_parts %}
+      <h2>research</h2>
+      {% if page.pillars_lead %}
+        <p class="section-lead">{{ page.pillars_lead }}</p>
+      {% endif %}
+      <div class="pillars">
+        {% for p in site.data.research_parts %}
+          <div class="pillar part-{{ forloop.index }}">
+            <div class="pillar-head">
+              <span class="part-num">{{ forloop.index }}</span>
+              <span class="pillar-name">{{ p.name }}</span>
+            </div>
+            <div class="pillar-tag">{{ p.tagline }}</div>
+            <ul class="pillar-works">
+              {% for w in p.works %}
+                <li>
+                  {% if w.url %}
+                    <a class="work-name" href="{{ w.url }}" target="_blank" rel="noopener noreferrer">{{ w.name }}</a>
+                  {% elsif w.anchor %}
+                    <a class="work-name" href="#{{ w.anchor }}">{{ w.name }}</a>
+                  {% else %}
+                    <span class="work-name">{{ w.name }}</span>
+                  {% endif %}
+                  {% if w.venue %}
+                    <span class="work-venue">{{ w.venue }}</span>
+                  {% endif %}
+                  <div class="work-proof">{{ w.proof }}</div>
+                  {% if w.facts %}
+                    <ul class="work-facts">
+                      {% for f in w.facts %}
+                        <li>
+                          <b>{{ f.k }}</b> {{ f.v }}
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                  {% if w.note %}
+                    <div class="work-note">{{ w.note }}</div>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+            {% if p.also %}
+              <div class="pillar-also">{{ p.also }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      {% if page.earlier_work %}
+        <p class="earlier-work">{{ page.earlier_work | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      {% endif %}
+    {% endif %}
 
     <!-- Featured projects -->
     {% if page.featured_projects and site.data.featured_projects %}
       <h2>
-        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">featured projects</a>
+        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">open-source projects</a>
       </h2>
       {% include featured_projects.liquid %}
+    {% endif %}
+
+    <!-- Selected papers -->
+    {% if page.selected_papers %}
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+      </h2>
+      {% include selected_papers.liquid %}
+      <p class="more-link"><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
     {% endif %}
 
     <!-- News -->
@@ -81,13 +145,9 @@ layout: default
       {% include latest_posts.liquid %}
     {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
+    <!-- Background -->
+    <h2>background</h2>
+    <div class="clearfix background">{{ content }}</div>
 
     <!-- Social -->
     {% if page.social %}

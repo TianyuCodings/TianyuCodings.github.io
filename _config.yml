@@ -53,7 +53,7 @@ socials_in_search: true
 bib_search: true
 
 # Dimensions
-max_width: 930px
+max_width: 1000px
 
 # TODO: add layout settings (single page vs. multi-page)
 
@@ -201,7 +201,7 @@ collections:
 announcements:
   enabled: true
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  limit: 3 # leave blank to include all the news in the `_news` folder
 
 latest_posts:
   enabled: false
@@ -369,6 +369,11 @@ filtered_bibtex_keywords:
     supp,
     video,
     website,
+    part,
+    feat_result,
+    feat_note,
+    feat_order,
+    tldr,
   ]
 
 # Maximum number of authors to be shown for each publication (more authors are visible on click)

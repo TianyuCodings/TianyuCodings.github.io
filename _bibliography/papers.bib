@@ -3,27 +3,101 @@
 
 @string{aps = {American Physical Society,}}
 
+@article{chen2026real,
+  title={REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge},
+  author={Chen*, Tianyu and Zhang*, Yasi and Zhou, Mingyuan and Leong, Oscar and Wu, Ying Nian and Lukasik†, Michal},
+  journal={The 43rd International Conference on Machine Learning. (Collaboration with Google DeepMind)},
+  year={2026},
+  abbr={ICML 2026},
+  preview={real.png},
+  bibtex_show={true},
+  pdf={https://arxiv.org/pdf/2603.17145},
+  code={https://github.com/YasminZhang/REAL},
+  selected={true},
+  feat_order={1},
+  part={2},
+  feat_result={+8.40 Pearson and +7.20 Spearman over SFT on Qwen3-32B.},
+  feat_note={Regression-aware policy gradients for LLM-as-a-Judge, with stronger out-of-domain generalization.},
+  tldr={Regression-aware policy gradients for LLM-as-a-Judge: +8.40 Pearson and +7.20 Spearman over the SFT baseline on Qwen3-32B, with stronger out-of-domain generalization.}
+}
+
+@article{chen2026edival,
+  title={EdiVal-Agent: An Object-Centric Framework for Automated, Scalable, Fine-Grained Evaluation of Multi-Turn Editing},
+  author={Chen*, Tianyu and Zhang*, Yasi and Zhang, Zhi and Yu, Peiyu and Wang, Shu and Wang, Zhendong and Lin, Kevin and Wang, Xiaofei and Yang, Zhengyuan and Li, Linjie and Lin, Chung-Ching and Xie, Jianwen and Leong, Oscar and Wang, Lijuan and Wu, Ying Nian and Zhou, Mingyuan},
+  journal={The 14th International Conference on Learning Representations},
+  year={2026},
+  abbr={ICLR 2026},
+  preview={edival.png},
+  bibtex_show={true},
+  pdf={https://openreview.net/forum?id=YkV0fnXgJA},
+  code={https://github.com/TianyuCodings/EdiVal},
+  website={https://tianyucodings.github.io/EdiVAL-page/},
+  media={https://mp.weixin.qq.com/s/jlVDWl7wJ8SGFcGdRG7wGA},
+  selected={true},
+  feat_order={4},
+  part={1},
+  feat_result={Multi-turn image-editing evaluation with no human annotators.},
+  feat_note={An object-centric VLM agent. EdiVal-Bench covers 9 instruction types and 16 editing models.},
+  tldr={An object-centric VLM agent that automates fine-grained, multi-turn image-editing evaluation without human annotators; EdiVal-Bench covers 9 instruction types and 16 editing models.}
+}
+
+@article{chen2026scoredistillation,
+  title={Score Distillation Beyond Acceleration: Generative Modeling from Corrupted Data},
+  author={Chen*, Tianyu and Zhang*, Yasi and Wang, Zhendong and Wu, Ying Nian and Zhou, Mingyuan and Leong, Oscar},
+  journal={The 14th International Conference on Learning Representations},
+  year={2026},
+  abbr={ICLR 2026},
+  preview={score_distillation.png},
+  bibtex_show={true},
+  pdf={https://openreview.net/forum?id=ROGCckKICU},
+  selected={false},
+  tldr={Score distillation is not merely an acceleration technique — it enhances generation quality from corrupted data, both empirically and theoretically.}
+}
+
+@article{chen2026weakclassifiers,
+  title={Conformal C2ST: Turning Weak Classifiers into Strong Two-Sample Tests},
+  author={Chen*, Tianyu and Bansal*, Vansh and Scott, James G.},
+  journal={The 43rd International Conference on Machine Learning},
+  year={2026},
+  abbr={ICML 2026},
+  preview={conformal_c2st.png},
+  bibtex_show={true},
+  pdf={https://arxiv.org/abs/2507.17026},
+  selected={false},
+}
+
 @article{chen2026knowing,
   title={Knowing When to Stop: The Evidence–Action Gap in Coding Agents},
   author={Chen, Tianyu and Zhao, Xinran and Viswanathan, Vijay and Yu, Shoubin and Zhou, Mingyuan and Wu, Tongshuang},
-  journal={Under review},
+  journal={arXiv preprint arXiv:2610.31895},
   year={2026},
-  abbr={Under Review},
+  abbr={Preprint},
   preview={knowing_when_to_stop.png},
   bibtex_show={true},
+  pdf={https://arxiv.org/abs/2610.31895},
+  code={https://github.com/TianyuCodings/ImpasseBench},
   selected={true},
+  feat_order={2},
+  part={3},
+  feat_result={98.6% of blocked runs collect the evidence, yet a third still run until the budget is gone.},
+  feat_note={ImpasseBench: 102 solvable tasks with 12 injected blockers. One escalation tool cuts budget exhaustion from 34.0% to 6.7%, with no retraining.},
   tldr={Coding agents keep trying even when only outside help can restore progress: the evidence appears within a few steps, yet agents over-persist, attempt undesired workarounds, and claim success the record does not support.}
 }
 
 @article{chen2026adaptivegepa,
   title={Adaptive-GEPA: Make Your Harness Fit Heterogeneous Requests},
   author={Chen, Tianyu and Zhang, Yasi and Wang, Ruiyi and Zhao, Xinran and Li, Taoran and Zhou, Mingyuan},
-  journal={Under review},
+  journal={arXiv preprint arXiv:2609.38762},
   year={2026},
-  abbr={Under Review},
+  abbr={Preprint},
   preview={adaptive_gepa.png},
   bibtex_show={true},
+  pdf={https://arxiv.org/abs/2609.38762},
   selected={true},
+  feat_order={3},
+  part={4},
+  feat_result={70.6 family-mean test score against 62.5 for one shared program.},
+  feat_note={Evolves a router and a library of specialist programs as plain text, from feedback. No task labels, no weight updates.},
   tldr={Extends reflective optimization (GEPA) from one monolithic program to routed, specialized harnesses, so a single endpoint can serve heterogeneous requests that need different tools, reasoning modes, and control flow.}
 }
 
@@ -48,7 +122,10 @@
   preview={ttt_embed.png},
   bibtex_show={true},
   pdf={https://arxiv.org/abs/2608.12569},
-  selected={true},
+  selected={false},
+  part={2},
+  feat_result={Up to +8.36 nDCG@10 across 15 MTEB retrieval tasks, with no weight updates.},
+  feat_note={Distills ranking rewards into a learned vector in a frozen retriever's embedding space.},
   tldr={Distills ranking rewards into a learned vector in a frozen retriever's embedding space: up to +8.36 nDCG@10 across 15 MTEB retrieval tasks, generalizing to unseen queries and tasks with no weight updates.}
 }
 
@@ -61,51 +138,8 @@
   preview={mt_editflow.png},
   bibtex_show={true},
   pdf={https://arxiv.org/abs/2606.01985},
-  selected={true},
-  tldr={Flow-matching RL for multi-turn image editing with multi-reward advantage broadcasting: +6.85 turn-3 overall score on FLUX.1-Kontext-dev, surpassing Qwen-Image-Edit.}
-}
-
-@article{chen2026real,
-  title={REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge},
-  author={Chen*, Tianyu and Zhang*, Yasi and Zhou, Mingyuan and Leong, Oscar and Wu, Ying Nian and Lukasik†, Michal},
-  journal={The 43rd International Conference on Machine Learning. (Collaboration with Google DeepMind)},
-  year={2026},
-  abbr={ICML 2026},
-  preview={real.png},
-  bibtex_show={true},
-  pdf={https://arxiv.org/pdf/2603.17145},
-  code={https://github.com/YasminZhang/REAL},
-  selected={true},
-  tldr={Regression-aware policy gradients for LLM-as-a-Judge: +8.40 Pearson and +7.20 Spearman over the SFT baseline on Qwen3-32B, with stronger out-of-domain generalization.}
-}
-
-@article{chen2026edival,
-  title={EdiVal-Agent: An Object-Centric Framework for Automated, Scalable, Fine-Grained Evaluation of Multi-Turn Editing},
-  author={Chen*, Tianyu and Zhang*, Yasi and Zhang, Zhi and Yu, Peiyu and Wang, Shu and Wang, Zhendong and Lin, Kevin and Wang, Xiaofei and Yang, Zhengyuan and Li, Linjie and Lin, Chung-Ching and Xie, Jianwen and Leong, Oscar and Wang, Lijuan and Wu, Ying Nian and Zhou, Mingyuan},
-  journal={The 14th International Conference on Learning Representations},
-  year={2026},
-  abbr={ICLR 2026},
-  preview={edival.png},
-  bibtex_show={true},
-  pdf={https://openreview.net/forum?id=YkV0fnXgJA},
-  code={https://github.com/TianyuCodings/EdiVal},
-  website={https://tianyucodings.github.io/EdiVAL-page/},
-  media={https://mp.weixin.qq.com/s/jlVDWl7wJ8SGFcGdRG7wGA},
-  selected={true},
-  tldr={An object-centric VLM agent that automates fine-grained, multi-turn image-editing evaluation without human annotators; EdiVal-Bench covers 9 instruction types and 16 editing models.}
-}
-
-@article{chen2026scoredistillation,
-  title={Score Distillation Beyond Acceleration: Generative Modeling from Corrupted Data},
-  author={Chen*, Tianyu and Zhang*, Yasi and Wang, Zhendong and Wu, Ying Nian and Zhou, Mingyuan and Leong, Oscar},
-  journal={The 14th International Conference on Learning Representations},
-  year={2026},
-  abbr={ICLR 2026},
-  preview={score_distillation.png},
-  bibtex_show={true},
-  pdf={https://openreview.net/forum?id=ROGCckKICU},
   selected={false},
-  tldr={Score distillation is not merely an acceleration technique — it enhances generation quality from corrupted data, both empirically and theoretically.}
+  tldr={Flow-matching RL for multi-turn image editing with multi-reward advantage broadcasting: +6.85 turn-3 overall score on FLUX.1-Kontext-dev, surpassing Qwen-Image-Edit.}
 }
 
 @article{zhang2025restoration,
@@ -141,7 +175,7 @@
   preview={data_efficiency.png},
   bibtex_show={true},
   pdf={https://arxiv.org/abs/2506.05316},
-  selected={true},
+  selected={false},
   tldr={Difficulty-targeted online data selection and rollout replay cut GRPO fine-tuning time by 23-62% while matching the original performance.}
 }
 
@@ -159,18 +193,6 @@
   award_name={Spotlight},
   selected={false},
   tldr={A principled conditional localization test for validating neural posterior estimators. NeurIPS 2025 Spotlight.}
-}
-
-@article{chen2026weakclassifiers,
-  title={Conformal C2ST: Turning Weak Classifiers into Strong Two-Sample Tests},
-  author={Chen*, Tianyu and Bansal*, Vansh and Scott, James G.},
-  journal={The 43rd International Conference on Machine Learning},
-  year={2026},
-  abbr={ICML 2026},
-  preview={conformal_c2st.png},
-  bibtex_show={true},
-  pdf={https://arxiv.org/abs/2507.17026},
-  selected={false},
 }
 
 @article{chen2024conditional,
@@ -206,7 +228,11 @@
   abbr={NeurIPS 2024},
   preview={dtql.png},
   pdf={https://arxiv.org/abs/2405.19690},
-  selected={false},
+  selected={true},
+  feat_order={5},
+  part={2},
+  feat_result={A one-step policy for offline RL, with no iterative denoising in training or inference.},
+  feat_note={A diffusion trust-region loss ties a fast one-step policy to an expressive diffusion policy. Outperforms prior methods on the majority of D4RL tasks.},
   code={https://github.com/TianyuCodings/Diffusion_Trusted_Q_Learning},
   tldr={Diffusion loss can be used to distill one-step policy and encourage mode-seeking.}
 }

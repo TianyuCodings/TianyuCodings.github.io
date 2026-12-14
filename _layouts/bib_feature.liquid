@@ -1,0 +1,79 @@
+---
+---
+{% comment %} One featured paper on the homepage: large figure, part tag, headline result. {% endcomment %}
+{% assign part_idx = entry.part | minus: 1 %}
+{% assign part = site.data.research_parts[part_idx] %}
+{% assign venue_class = 'published' %}
+{% if entry.abbr == 'Under Review' or entry.abbr == 'Preprint' %}
+  {% assign venue_class = 'pending' %}
+{% endif %}
+<div id="{{ entry.key }}" class="pub-feature {% if entry.part %}part-{{ entry.part }}{% endif %}">
+  {% if entry.preview %}
+    {% assign figure_src = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}
+    {% if entry.pdf %}
+      <a class="pf-figure" href="{{ entry.pdf }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ figure_src }}" alt="Key figure of {{ entry.title }}" loading="lazy">
+      </a>
+    {% else %}
+      <div class="pf-figure">
+        <img src="{{ figure_src }}" alt="Key figure of {{ entry.title }}" loading="lazy">
+      </div>
+    {% endif %}
+  {% endif %}
+  <div class="pf-body">
+    <div class="pf-meta">
+      {% if part %}
+        <span class="pf-part"
+          ><span class="part-num">{{ entry.part }}</span>{{ part.name -}}
+        </span>
+      {% endif %}
+      <span class="pf-venue {{ venue_class }}">{{ entry.abbr }}</span>
+    </div>
+    <div class="pf-title">
+      {% if entry.pdf %}
+        <a href="{{ entry.pdf }}" target="_blank" rel="noopener noreferrer">{{ entry.title }}</a>
+      {% else %}
+        {{ entry.title }}
+      {% endif %}
+    </div>
+    {% if entry.feat_result %}
+      <div class="pf-result">{{ entry.feat_result }}</div>
+    {% endif %}
+    {% if entry.feat_note %}
+      <div class="pf-note">{{ entry.feat_note }}</div>
+    {% elsif entry.tldr %}
+      <div class="pf-note">{{ entry.tldr | strip }}</div>
+    {% endif %}
+    <div class="pf-authors">
+      {% assign author_count = entry.author_array | size %}
+      {%- for author in entry.author_array limit: 3 -%}
+        {%- assign last_clean = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+        {%- assign last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if last_clean == site.last_name and author.first == site.first_name -%}
+          <b>
+            {{- author.first }}
+            {{ last_html -}}
+          </b>
+        {%- else -%}
+          {{ author.first }}
+          {{ last_html }}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if author_count > 3 -%}
+        , +{{ author_count | minus: 3 }} more
+      {%- endif -%}
+    </div>
+    <div class="pf-links">
+      {% if entry.pdf %}
+        <a href="{{ entry.pdf }}" target="_blank" rel="noopener noreferrer">Paper</a>
+      {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+      {% endif %}
+      {% if entry.website %}
+        <a href="{{ entry.website }}" target="_blank" rel="noopener noreferrer">Website</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
