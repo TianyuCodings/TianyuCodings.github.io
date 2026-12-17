@@ -58,6 +58,14 @@ layout: default
   {% endif %}
 
   <article>
+    <!-- News -->
+    {% if page.news and site.announcements.enabled %}
+      <h2>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+      </h2>
+      {% include news.liquid limit=true %}
+    {% endif %}
+
     <!-- Research: four parts -->
     {% if page.research_parts and site.data.research_parts %}
       <h2>research</h2>
@@ -127,14 +135,6 @@ layout: default
       </h2>
       {% include selected_papers.liquid %}
       <p class="more-link"><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
-    {% endif %}
-
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
     {% endif %}
 
     <!-- Latest posts -->
