@@ -35,7 +35,7 @@
   works:
     - name: Knowing When to Stop
       url: https://arxiv.org/abs/2610.31895
-      venue: arXiv preprint
+      venue: ICLR 2027
       proof: When the environment blocks a solvable task, do coding agents act on what their own tool feedback shows?
       facts:
         - k: 98.6%
@@ -53,7 +53,7 @@
   works:
     - name: Adaptive-GEPA
       url: https://arxiv.org/abs/2609.38762
-      venue: arXiv preprint
+      venue: ICLR 2027
       proof: Learns a router and specialist programs from feedback. <b>70.6</b> against 62.5 for one shared program, with no weight updates.
     - name: JevHarness
       url: https://github.com/TianyuCodings/JevHarness

@@ -3,6 +3,41 @@
 
 @string{aps = {American Physical Society,}}
 
+@article{chen2026knowing,
+  title={Knowing When to Stop: The Evidence–Action Gap in Coding Agents},
+  author={Chen, Tianyu and Zhao, Xinran and Viswanathan, Vijay and Yu, Shoubin and Zhou, Mingyuan and Wu, Tongshuang},
+  journal={The 15th International Conference on Learning Representations},
+  year={2027},
+  abbr={ICLR 2027},
+  preview={knowing_when_to_stop.png},
+  bibtex_show={true},
+  pdf={https://arxiv.org/abs/2610.31895},
+  code={https://github.com/TianyuCodings/ImpasseBench},
+  selected={true},
+  feat_order={2},
+  part={3},
+  feat_result={98.6% of blocked runs collect the evidence, yet a third still run until the budget is gone.},
+  feat_note={ImpasseBench: 102 solvable tasks with 12 injected blockers. One escalation tool cuts budget exhaustion from 34.0% to 6.7%, with no retraining.},
+  tldr={Coding agents keep trying even when only outside help can restore progress: the evidence appears within a few steps, yet agents over-persist, attempt undesired workarounds, and claim success the record does not support.}
+}
+
+@article{chen2026adaptivegepa,
+  title={Adaptive-GEPA: Make Your Harness Fit Heterogeneous Requests},
+  author={Chen, Tianyu and Zhang, Yasi and Wang, Ruiyi and Zhao, Xinran and Li, Taoran and Zhou, Mingyuan},
+  journal={The 15th International Conference on Learning Representations},
+  year={2027},
+  abbr={ICLR 2027},
+  preview={adaptive_gepa.png},
+  bibtex_show={true},
+  pdf={https://arxiv.org/abs/2609.38762},
+  selected={true},
+  feat_order={3},
+  part={4},
+  feat_result={70.6 family-mean test score against 62.5 for one shared program.},
+  feat_note={Evolves a router and a library of specialist programs as plain text, from feedback. No task labels, no weight updates.},
+  tldr={Extends reflective optimization (GEPA) from one monolithic program to routed, specialized harnesses, so a single endpoint can serve heterogeneous requests that need different tools, reasoning modes, and control flow.}
+}
+
 @article{chen2026real,
   title={REAL: Regression-Aware Reinforcement Learning for LLM-as-a-Judge},
   author={Chen*, Tianyu and Zhang*, Yasi and Zhou, Mingyuan and Leong, Oscar and Wu, Ying Nian and Lukasik†, Michal},
@@ -64,41 +99,6 @@
   bibtex_show={true},
   pdf={https://arxiv.org/abs/2507.17026},
   selected={false},
-}
-
-@article{chen2026knowing,
-  title={Knowing When to Stop: The Evidence–Action Gap in Coding Agents},
-  author={Chen, Tianyu and Zhao, Xinran and Viswanathan, Vijay and Yu, Shoubin and Zhou, Mingyuan and Wu, Tongshuang},
-  journal={arXiv preprint arXiv:2610.31895},
-  year={2026},
-  abbr={Preprint},
-  preview={knowing_when_to_stop.png},
-  bibtex_show={true},
-  pdf={https://arxiv.org/abs/2610.31895},
-  code={https://github.com/TianyuCodings/ImpasseBench},
-  selected={true},
-  feat_order={2},
-  part={3},
-  feat_result={98.6% of blocked runs collect the evidence, yet a third still run until the budget is gone.},
-  feat_note={ImpasseBench: 102 solvable tasks with 12 injected blockers. One escalation tool cuts budget exhaustion from 34.0% to 6.7%, with no retraining.},
-  tldr={Coding agents keep trying even when only outside help can restore progress: the evidence appears within a few steps, yet agents over-persist, attempt undesired workarounds, and claim success the record does not support.}
-}
-
-@article{chen2026adaptivegepa,
-  title={Adaptive-GEPA: Make Your Harness Fit Heterogeneous Requests},
-  author={Chen, Tianyu and Zhang, Yasi and Wang, Ruiyi and Zhao, Xinran and Li, Taoran and Zhou, Mingyuan},
-  journal={arXiv preprint arXiv:2609.38762},
-  year={2026},
-  abbr={Preprint},
-  preview={adaptive_gepa.png},
-  bibtex_show={true},
-  pdf={https://arxiv.org/abs/2609.38762},
-  selected={true},
-  feat_order={3},
-  part={4},
-  feat_result={70.6 family-mean test score against 62.5 for one shared program.},
-  feat_note={Evolves a router and a library of specialist programs as plain text, from feedback. No task labels, no weight updates.},
-  tldr={Extends reflective optimization (GEPA) from one monolithic program to routed, specialized harnesses, so a single endpoint can serve heterogeneous requests that need different tools, reasoning modes, and control flow.}
 }
 
 @article{chen2026route,

@@ -12,7 +12,7 @@ resume_pdf: /assets/pdf/Tianyu_resume.pdf
 
 # ---- Numbers under the hero ----
 stats:
-  - value: "11"
+  - value: "13"
     label: papers at NeurIPS, ICML, ICLR, AISTATS and PNAS
   - value: "16"
     label: papers as first or co-first author
