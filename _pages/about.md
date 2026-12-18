@@ -5,7 +5,7 @@ permalink: /
 
 # ---- Hero ----
 pitch: "I build agents and the methods that make them better: verifiers, RL post-training, trajectory analysis, and harnesses."
-subtitle: PhD candidate @ <a href="https://www.utexas.edu/">UT Austin</a>, advised by <a href="https://mingyuanzhou.github.io/">Mingyuan Zhou</a><br><span class="nw"><a href="https://deepmind.google/">Google DeepMind</a> 2026</span> <span class="sep">·</span> <span class="nw"><a href="https://www.microsoft.com/en-us/research/">Microsoft Research</a> 2025–26</span>
+subtitle: PhD candidate @ <a href="https://www.utexas.edu/">UT Austin</a>, advised by <a href="https://mingyuanzhou.github.io/">Mingyuan Zhou</a><br><span class="nw"><a href="https://deepmind.google/">Google DeepMind</a> 2026</span> <span class="sep">·</span> <span class="nw"><a href="https://microsoft.ai/">Microsoft Superintelligence (MAI)</a> 2025–26</span>
 # availability: "Open to research scientist roles, starting ..." # optional line with a green dot under the affiliations; uncomment and edit to show it
 hero_social: true # resume button + social icons
 resume_pdf: /assets/pdf/Tianyu_resume.pdf
